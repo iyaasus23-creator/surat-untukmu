@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Untuk Kamu, yang Pernah Aku Cinta</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700&family=Nerko+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://feeldreams.github.io/dibacadong/style.css">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://unpkg.com/typeit@8.7.0/dist/index.umd.js"></script>
+<script src="https://kit.fontawesome.com/4f3ce16e3e.js" crossorigin="anonymous"></script>
+
+<style>
+body {font-family:'Nunito Sans',sans-serif;}
+#pergeseran p {cursor:pointer;}
+#bq {display:none;}
+</style>
+</head>
+
+<body>
+
+<audio id="linkmp3" src="https://feeldreams.github.io/audio/akutakut.mp3"></audio>
+
+<div id="bodyblur">
+  <img src="https://feeldreams.github.io/papjalan3.jpeg" id="wallpaper">
+</div>
+
+<div id="Content" style="opacity:1;margin-top:14vh">
+
+  <div id="ftAwal">
+    <img src="https://feeldreams.github.io/ngumpet.gif" id="ftoAwal">
+  </div>
+
+  <!-- LOVE -->
+  <div id="loveIn">
+    <label class="lovein">&#10084;</label>
+  </div>
+  <p id="ket">Sentuh LOVEnya 🤍</p>
+
+  <!-- STIKER -->
+  <div class="kumpulanstiker">
+    <img src="https://feeldreams.github.io/pusn.gif" id="fotostiker">
+  </div>
+
+  <!-- GESER -->
+  <div id="pergeseran">
+    <p><b>hai kamu…</b></p>
+    <p><b>aku nulis ini</b></p>
+    <p><b>bukan buat nyakitin</b></p>
+    <p><b>tapi buat jujur</b></p>
+    <p><b>klik sekali lagi 🤍</b></p>
+  </div>
+
+  <p id="ketgeser">Klik teksnya satu-satu</p>
+
+  <!-- PESAN AKHIR -->
+  <blockquote id="bq">
+    <p id="kalimat">
+      kita pernah saling memilih,<br><br>
+      tapi ternyata cinta saja<br>
+      tidak selalu cukup untuk bertahan.<br><br>
+      aku mencintaimu dengan caraku,<br>
+      dan melepaskanmu juga dengan caraku.<br><br>
+      tanpa marah,<br>
+      tanpa dendam,<br>
+      hanya dengan doa.
+    </p>
+    <p id="pesanAkhir">
+      terima kasih sudah pernah tinggal di hatiku 🤍
+    </p>
+  </blockquote>
+
+</div>
+
+<script>
+const audio = document.getElementById("linkmp3");
+const love = document.querySelector(".lovein");
+const pergeseran = document.getElementById("pergeseran");
+const teks = pergeseran.querySelectorAll("p");
+const bq = document.getElementById("bq");
+const kalimat = document.getElementById("kalimat");
+
+let step = 0;
+let geserIndex = 0;
+
+// sembunyikan teks geser dulu
+teks.forEach((p,i)=>{ if(i>0) p.style.display="none"; });
+
+// LOVE pertama
+love.onclick = () => {
+  audio.play();
+  document.getElementById("ket").innerText = "Ikuti pelan-pelan ya 🤍";
+};
+
+// klik geser
+pergeseran.onclick = () => {
+  geserIndex++;
+  if (geserIndex < teks.length) {
+    teks[geserIndex].style.display = "block";
+  } else {
+    // selesai geser → tampil pesan akhir
+    pergeseran.style.display = "none";
+    document.getElementById("ketgeser").style.display = "none";
+    bq.style.display = "block";
+
+    new TypeIt("#kalimat", {
+      speed: 40,
+      waitUntilVisible: true
+    }).go();
+  }
+};
+
+// efek love jatuh
+setInterval(()=>{
+  const h = document.createElement("div");
+  h.className = "fas fa-heart";
+  h.style.left = Math.random()*90+"vw";
+  h.style.animationDuration = "3s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),3000);
+},600);
+
+// LOVE terakhir (klik kapan saja)
+love.addEventListener("dblclick",()=>{
+  Swal.fire({
+    title:"Terima kasih 🤍",
+    text:"Aku melepasmu dengan doa, bukan dengan benci.",
+    confirmButtonText:"🤍"
+  });
+});
+</script>
+
+</body>
+</html>
